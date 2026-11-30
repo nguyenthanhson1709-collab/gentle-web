@@ -439,9 +439,9 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
 .reserve-booking:empty { display: none; }
 .hero h1.hero-wordmark { letter-spacing: 0; line-height: 1; margin-top: 14px; }
 .hero-wordmark .ln { display: block; }
-.hero-wordmark img { display: block; width: clamp(180px, 22vw, 280px); height: auto; filter: drop-shadow(0 2px 14px rgba(0,0,0,.45)); }
-@media (max-width: 600px) { .hero-wordmark img { width: 170px; } .hero-kicker { letter-spacing: .16em; font-size: .9rem; } }
-.hub-face .hub-logo { object-fit: contain; padding: 14%; background: #151A2E; }
+.hero-wordmark img { display: block; width: clamp(130px, 13vw, 180px); height: auto; filter: drop-shadow(0 2px 14px rgba(0,0,0,.45)); }
+@media (max-width: 600px) { .hero-wordmark img { width: 125px; } .hero-kicker { letter-spacing: .16em; font-size: .9rem; } }
+.hub-face .hub-logo { object-fit: contain; padding: 12%; background: #151A2E; border-radius: 50%; }
 .reserve-embed > .reserve-alt { font-size: .92rem; text-align: center; color: var(--on-herb-soft); }
 .delivery .wrap > div > p { margin-top: 10px; max-width: 46ch; }
 
@@ -463,8 +463,10 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Gentle, zum Seitenanfang">
-      <img src="logo-gentle-g.svg" alt="Gentle" width="225" height="231"><span>Gentle · Berlin</span>
+      <img id="siteLogo" src="logo-gentle-weihnachten.webp" data-normal="logo-gentle-g.svg" alt="Gentle" width="225" height="234"><span>Gentle · Berlin</span>
     </a>
+    <script>/* Christmas logo until 06.01.2027, then the normal logo */
+      if (Date.now() >= new Date('2027-01-07T00:00:00+01:00').getTime()) { var lg = document.getElementById('siteLogo'); lg.src = lg.dataset.normal; lg.width = 225; lg.height = 231; }</script>
     <div class="top-actions">
     <div class="lang-slot"><div class="lang" id="lang" role="group" aria-label="Sprache">
       <button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="10" fill="#000"/><rect y="10" width="30" height="10" fill="#DD0000"/><rect y="20" width="30" height="10" fill="#FFCE00"/></svg></button>
@@ -774,7 +776,7 @@ footer .sign { font-family: var(--f-hand); font-size: 1.7rem; color: var(--on-he
     var title = document.getElementById('orbitInfoTitle');
     var text = document.getElementById('orbitInfoText');
     var headerLogo = document.querySelector('.logo img');
-    logo.src = 'logo-gentle.svg';
+    logo.src = Date.now() < new Date('2027-01-07T00:00:00+01:00').getTime() ? 'logo-gentle-weihnachten.webp' : 'logo-gentle.svg';
     var pick = function (sel) { var el = document.querySelector(sel); return el ? el.src : ''; };
     var dishes = {
       vor:    { img: pick('#orbitVorSrc'), name: 'Vorspeisen & Tatar', ring: 'STARTER ✦ SOMMERROLLEN ✦ TATAR ✦ ', info: 'Edamame, Ha Cao, Yakitori, Crispy Rock Shrimp, Sommerrollen, Lachs- und Tuna-Tatar oder die Tapas Plate zum Teilen.' },
